@@ -1,0 +1,431 @@
+/* TenderHardDay — стили */
+
+:root {
+    --bg-color: #000000;
+    --accent-color: #D32F2F;
+    --accent-hover: #B71C1C;
+    --text-color: #ffffff;
+    --sticker-bg: #FFF176;
+    --sticker-text: #212121;
+    --secondary-btn: #424242;
+    --border-color: #333333;
+    --pin-color: #D32F2F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--bg-color);
+    border-bottom: 2px solid var(--accent-color);
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
+    color: #ffffff;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+}
+
+.btn-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-btn);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #616161;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Основной контейнер */
+.main-container {
+    display: flex;
+    height: calc(100vh - 73px);
+    width: 100%;
+}
+
+/* Левый блок — канбан */
+.left-block {
+    width: 70%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--border-color);
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.block-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.block-header .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    align-content: start;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.kanban-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.kanban-grid::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.kanban-grid::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+/* Стикер */
+.sticker {
+    position: relative;
+    background-color: var(--sticker-bg);
+    color: var(--sticker-text);
+    padding: 24px 12px 16px;
+    min-height: 120px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    user-select: none;
+}
+
+.sticker::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #ff6b6b, var(--pin-color));
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.sticker:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.sticker.active {
+    z-index: 10;
+}
+
+/* Кнопки действий на стикере */
+.sticker-actions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.85);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.sticker.active .sticker-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sticker-actions .btn {
+    width: 110px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* Анимация сгорания */
+@keyframes burn {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+        filter: brightness(1);
+    }
+    20% {
+        filter: brightness(1.4) sepia(1) hue-rotate(-30deg) saturate(2);
+    }
+    40% {
+        transform: scale(1.05) rotate(2deg);
+        filter: brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(3);
+        clip-path: polygon(
+            0% 0%, 100% 0%, 100% 85%, 85% 100%, 70% 90%, 55% 100%,
+            40% 90%, 25% 100%, 10% 85%, 0% 100%
+        );
+    }
+    60% {
+        transform: scale(0.95) rotate(-2deg);
+        opacity: 0.7;
+        filter: brightness(2) sepia(1) hue-rotate(-70deg) saturate(4);
+        clip-path: polygon(
+            5% 10%, 95% 5%, 100% 70%, 80% 90%, 60% 80%, 40% 95%,
+            20% 85%, 0% 70%, 10% 40%, 0% 20%
+        );
+    }
+    80% {
+        transform: scale(0.7) rotate(5deg);
+        opacity: 0.3;
+        filter: brightness(2.5) sepia(1) hue-rotate(-90deg) saturate(5);
+    }
+    100% {
+        transform: scale(0) rotate(10deg);
+        opacity: 0;
+        filter: brightness(3) sepia(1) hue-rotate(-100deg) saturate(6);
+    }
+}
+
+.sticker.burning {
+    animation: burn 0.5s forwards ease-in;
+    pointer-events: none;
+}
+
+/* Правый блок — задачи на контроль */
+.right-block {
+    width: 30%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.control-list {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.control-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.control-list::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.control-list::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.control-item:hover {
+    background-color: #111111;
+}
+
+.control-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-right: 12px;
+    word-break: break-word;
+}
+
+.control-item.completed .control-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.control-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 100;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal {
+    background-color: #1a1a1a;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 24px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 8px 32px rgba(211, 47, 47, 0.3);
+}
+
+.modal-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--accent-color);
+}
+
+.task-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #000000;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.task-input:focus {
+    border-color: var(--accent-color);
+}
+
+.char-counter {
+    text-align: right;
+    font-size: 12px;
+    color: #888888;
+    margin-top: 6px;
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .kanban-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-block,
+    .right-block {
+        width: 100%;
+        height: 50%;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .kanban-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .header {
+        justify-content: center;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kanban-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}

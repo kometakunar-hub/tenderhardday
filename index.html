@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D32F2F">
+    <title>TenderHardDay</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/icons/icon-72x72.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+</head>
+<body>
+    <header class="header">
+        <h1 class="logo">TenderHardDay</h1>
+    </header>
+
+    <main class="main-container">
+        <section class="left-block" id="kanban-block">
+            <div class="block-header">
+                <h2 class="block-title">Задачи в работе</h2>
+                <button id="add-left-btn" class="btn btn-accent">Добавить задачу</button>
+            </div>
+            <div class="kanban-grid" id="kanban-grid"></div>
+        </section>
+
+        <section class="right-block" id="control-block">
+            <div class="block-header">
+                <h2 class="block-title">Задачи на контроль</h2>
+                <button id="add-right-btn" class="btn btn-accent">Добавить задачу</button>
+            </div>
+            <ul class="control-list" id="control-list"></ul>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3 class="modal-title" id="modal-title">Добавить задачу</h3>
+            <input
+                type="text"
+                id="task-input"
+                class="task-input"
+                maxlength="50"
+                placeholder="Введите задачу (макс. 50 символов)"
+                autocomplete="off"
+            >
+            <div class="char-counter"><span id="char-count">0</span>/50</div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn btn-secondary">Отмена</button>
+                <button id="modal-save" class="btn btn-accent">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
